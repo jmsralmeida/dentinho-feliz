@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Dentinho Feliz</title>
+<meta name="description" content="Jogo educativo para crianças aprenderem a cuidar dos dentes com a dentista e o dentista.">
+<meta name="theme-color" content="#E9547E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/img/dente-feliz.png">
+<link rel="apple-touch-icon" href="assets/img/dente-feliz.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topo">
+    <button class="btn-icone" id="btn-inicio" aria-label="Voltar ao início" title="Início">🏠</button>
+    <div id="arcada" aria-label="Progresso"></div>
+    <button class="btn-icone" id="btn-indice" aria-label="Páginas" title="Páginas">📖</button>
+    <button class="btn-icone" id="btn-som" aria-label="Som ligado" title="Som">🔊</button>
+  </header>
+  <main id="palco"></main>
+  <div id="fada-canto" aria-live="polite">
+    <div id="balao"></div>
+    <button id="fada-btn" aria-label="Ouvir de novo"></button>
+  </div>
+  <div id="estrelas-total" aria-label="Estrelas">⭐ <span>0</span></div>
+</div>
+<div id="camada"></div>
+<script src="js/assets.js"></script>
+<script src="js/game.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+</script>
+</body>
+</html>

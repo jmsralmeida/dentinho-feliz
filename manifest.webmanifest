@@ -1,0 +1,13 @@
+{
+  "name": "Dentinho Feliz",
+  "short_name": "Dentinho",
+  "description": "Jogo para crianças aprenderem a cuidar dos dentes.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#8DC89B",
+  "theme_color": "#E9547E",
+  "icons": [{ "src": "assets/img/dente-feliz.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
