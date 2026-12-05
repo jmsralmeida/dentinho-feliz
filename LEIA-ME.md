@@ -29,4 +29,4 @@ Hoje os dentistas falam com a voz do próprio aparelho (português do Brasil). P
 
 ## Créditos
 
-Edite `window.CREDITOS` em `js/assets.js` com o nome da autora e da turma. Ilustrações originais de James Almeida (sem imagens de terceiros do livro).
+Baseado no livro sensorial de Leniza Vargas, estudante de Odontologia. Desenvolvimento: James Almeida. Para mudar, edite `window.CREDITOS` em `js/assets.js`. O jogo não usa imagens de terceiros do livro.

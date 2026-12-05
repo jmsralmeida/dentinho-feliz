@@ -77,9 +77,9 @@ window.NARRACAO = {
   // capa: 'assets/audio/capa.mp3',
 };
 
-/* Créditos (editar com o nome da autora e da turma). */
+/* Créditos. Deixe turma vazia ('') para não aparecer. */
 window.CREDITOS = {
-  autora: 'Aluna do curso de Odontologia (nome a definir)',
-  turma: 'Turma de Odontologia',
-  artes: 'Ilustrações originais de James Almeida',
+  autora: 'Leniza Vargas, estudante de Odontologia',
+  turma: '',
+  desenvolvimento: 'Desenvolvimento: James Almeida',
 };

@@ -737,7 +737,7 @@
       caixa('Narração dos dentistas (voz)', 'voz'),
       caixa('Mostrar a página "Tchau, Chupeta"', 'chupeta', desenharArcada),
       h('p', { class: 'creditos' },
-        'Baseado no livro sensorial de ', C.autora || '', ' · ', C.turma || '', '. ', C.artes || '', '. ',
+        'Baseado no livro sensorial de ', [C.autora, C.turma].filter(Boolean).join(' · '), '. ', C.desenvolvimento ? C.desenvolvimento + '. ' : '',
         'Este jogo não coleta nenhum dado pessoal e não tem anúncios nem links externos.'));
   }
 
