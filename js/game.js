@@ -243,22 +243,28 @@
     {
       id: 'capa', nome: 'Capa', cor: 'capa', montar(t) {
         t.style.backgroundImage = `url("${window.FUNDO_CAPA}")`;
-        const dente = h('button', { class: 'capa-dente', 'aria-label': 'Toque no Dentinho para começar' }, fig('dente-feliz'));
+        const dente = h('div', { class: 'capa-dente' }, fig('dente-feliz'));
         for (let i = 0; i < 7; i++) dente.append(h('span', { class: 'glitter', style: `left:${10 + Math.random() * 75}%;top:${5 + Math.random() * 80}%;animation-delay:${(i * 0.23).toFixed(2)}s` }, i % 2 ? '✨' : '⭐'));
-        dente.addEventListener('click', () => {
+        let comecou = false;
+        const comecar = () => {
+          if (comecou) return; comecou = true;
           ctx(); const [x, y] = centro(dente); brilhos(x, y, 12); som.festa();
           estado.feitas.add(0); desenharArcada();
           setTimeout(() => irPara(1), 700);
-        });
+        };
+        // Toda a área do Dentinho e dos dentistas começa o jogo.
+        const palco = h('button', { class: 'capa-linha', 'aria-label': 'Começar o jogo', onclick: comecar },
+          dente, h('div', { class: 'capa-dentistas' }, fig('dentistas')));
+        const btnComecar = h('button', { class: 'btn-grande rosa btn-comecar', onclick: comecar }, '▶ Começar');
         t.append(h('div', { class: 'capa-caixa' },
           h('h1', { class: 'capa-nome' }, 'Dentinho Feliz'),
-          h('div', { class: 'capa-linha' }, dente, h('div', { class: 'capa-dentistas' }, fig('dentistas'))),
-          h('div', { class: 'capa-dica' }, 'Toque no Dentinho para começar!'),
-          h('div', { class: 'capa-botoes' },
-            h('button', { class: 'btn-grande amarelo', onclick: () => abrirEscovarJunto() }, '🪥 Escovar Junto'),
-            h('button', { class: 'btn-grande', onclick: () => abrirPais() }, '👪 Pais e professores'))));
-        falar('Oi! Nós somos os dentistas do Dentinho Feliz! Toque no Dentinho para começar!', 'capa');
-        estado.dica = { alvo: dente, fala: 'Toque no Dentinho!' };
+          palco,
+          btnComecar,
+          h('div', { class: 'capa-extras' },
+            h('button', { class: 'btn-discreto', onclick: () => abrirPais() }, '👪 Pais e professores'),
+            h('button', { class: 'btn-discreto', onclick: () => abrirEscovarJunto() }, '🪥 Escovar Junto (prévia)'))));
+        falar('Oi! Nós somos os dentistas do Dentinho Feliz! Toque em Começar!', 'capa');
+        estado.dica = { alvo: btnComecar, fala: 'Toque em Começar!' };
       },
     },
     // 2. Vamos descobrir
@@ -683,6 +689,7 @@
     estado.dica = null;
     trocarGuia(Math.abs(i) % 2 ? 'menino' : 'menina');
     document.body.classList.toggle('guias-juntos', def.id === 'capa' || def.id === 'fim');
+    document.body.dataset.telaAtual = def.id;
     estado.limpar = def.montar(t) || null;
     desenharArcada();
     agendarDica();
